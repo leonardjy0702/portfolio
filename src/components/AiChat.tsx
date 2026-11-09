@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Sparkles, Bot, ArrowRight } from 'lucide-react';
+import { MessageSquare, X, Send, Sparkles, Bot, ArrowRight, Maximize2, Minimize2 } from 'lucide-react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { marked } from 'marked';
 import { JOE_MASTER_DOSSIER } from '../data/aiKnowledge';
@@ -15,23 +15,24 @@ interface Message {
 }
 
 const SUGGESTIONS = [
-  "How does Joe design AI prompt experiences at Lenovo?",
-  "Deep-dive into the UX challenges of the Qira case study",
-  "Explain Joe's methodology for enterprise design systems",
-  "What was Joe's impact at Honeywell reducing onboarding to 2 weeks?",
-  "What was Joe's role at Dell Technologies?",
-  "Tell me about SynapseMX aviation maintenance UX",
-  "Tell me about BrightDrop / GM electric vehicle logistics",
-  "Is Joe open to new roles in Cary / RTP or remote?"
+  "How does Joe make AI easier to use at Lenovo?",
+  "Tell me about the Lenovo Qira meeting assistant",
+  "How does Joe approach design systems?",
+  "How did Joe cut setup time from 6 months to 2 weeks at Honeywell?",
+  "What did Joe work on at Dell?",
+  "How did Joe help airplane mechanics at SynapseMX?",
+  "Tell me about Joe's work on GM electric delivery vans",
+  "Is Joe open to new opportunities?"
 ];
 
 export default function AiChat() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMaximized, setIsMaximized] = useState(false);
   const [apiKey, setApiKey] = useState('');
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: "Hello! I am Joe's UX Portfolio Assistant. I can provide detailed breakdowns of Joe's 15+ year design career, his AI-native prompt design at Lenovo, deep case studies (Qira, Honeywell AMB, Dell), research methodologies, and design systems.\n\nWhat would you like to explore?"
+      content: "Hi there! 👋 I'm Joe's design assistant. I can help you learn more about his background, his recent AI projects at Lenovo, or how he's helped companies like Dell, Honeywell, and GM simplify complex tools for real people.\n\nWhat would you like to explore?"
     }
   ]);
   const [input, setInput] = useState('');
@@ -159,169 +160,168 @@ export default function AiChat() {
   const generateDeepKnowledgeReply = (query: string): string => {
     const q = query.toLowerCase();
 
-    // 1. Lenovo & AI Prompt Interaction Design
-    if (q.includes('lenovo') || q.includes('prompt') || q.includes('generative')) {
-      return `### AI Prompt Architecture & Generative UX at Lenovo (2025 – Present)
+    // 1. Lenovo & AI (friendly, plain-English)
+    if (q.includes('lenovo') || q.includes('prompt') || q.includes('generative') || q.includes('ai') || q.includes('smart')) {
+      return `### Making AI Simple and Helpful at Lenovo (2025 – Present)
 
-As Senior UX Designer in Lenovo's AI Ecosystems team, Joe spearheads the interaction architecture for multi-platform generative AI prompt systems across Windows and Android devices.
+At Lenovo, Joe works on the AI team creating software for everyday laptops and tablets.
 
-**Key Design Challenges & Solutions:**
-1. **From "Black Box" to Steering:** Traditional AI interfaces suffer from opacity. Joe engineered prompt orchestration workflows that offer users predictive scaffolding—allowing users to steer, constrain, and audit generative outputs rather than simply accepting raw completions.
-2. **Cognitive Load & Non-Deterministic UI:** Designing for AI requires handling variable response latencies, non-deterministic phrasing, and hallucination risks. Joe established clear feedback heuristics and progressive disclosure mechanisms to preserve user confidence.
-3. **Quantitative Benchmarking:** Joe instituted systematic usability studies evaluating task completion velocity, error-correction frequency, and the Subjective Usability Scale (SUS) across diverse ThinkPad hardware form factors.
-4. **Cross-Platform Tokens:** Built tokenized interface components that guarantee behavioral and visual parity between desktop, tablet, and mobile surfaces.`;
+**What he focuses on:**
+- **Taking the mystery out of AI:** Instead of giving people a blank, intimidating text box, Joe designs helpful suggestions, clear previews, and intuitive controls so anyone can get great results without having to be a prompt expert.
+- **Keeping users in the driver's seat:** AI can sometimes feel unpredictable or slow. Joe designs clear progress indicators and interactive checkpoints so people always know what the AI is doing and can easily tweak the results.
+- **Testing with real people:** He runs regular usability sessions with real users across different ThinkPad and tablet devices to make sure features are genuinely helpful and easy to pick up.
+- **Consistent look and feel:** Joe builds unified design building blocks so Lenovo apps feel smooth, familiar, and polished across Windows, Android, and tablets.`;
     }
 
     // 2. Qira Case Study
-    if (q.includes('qira') || q.includes('transcription') || q.includes('pay attention')) {
-      return `### Lenovo Qira "Pay Attention" — Deep UX Case Study
+    if (q.includes('qira') || q.includes('transcription') || q.includes('meeting') || q.includes('pay attention')) {
+      return `### Lenovo Qira "Pay Attention" — Smarter Meeting Notes
 
-In the Qira project, Joe led the end-to-end design for real-time ambient AI transcription and contextual translation, which shipped at **CES 2026**.
+In this project (which debuted at **CES 2026**), Joe designed a live meeting assistant that takes notes, pulls out action items, and translates speech in real time.
 
-**The Predecessor Problem:**
-The prior iteration (Lenovo AI Now) presented users with an unformatted, overwhelming "wall of text" during calls, causing cognitive fatigue and raising serious privacy concerns among meeting participants.
+**The challenge:**
+The previous version showed a giant, nonstop wall of raw text during calls. It was exhausting to read, and people were worried about privacy because call participants weren't sure if they were being recorded.
 
-**Core Research & UX Pivots:**
-- **Privacy & System-Level Consent:** Usability testing revealed 5 of 8 participants worried other call participants wouldn't know recording was active. Joe replaced silent capture with a system-level ambient toast that broadcasts consent to all meeting parties, raising privacy confidence to **78%**.
-- **Visual Disambiguation:** Users struggled to parse raw transcripts. Joe introduced distinct tokenized chips separating actionable items (badged with assignee names) from strategic decisions.
-- **Contextual Idiom Notes:** Non-native English speakers missed idioms in rapid speech. Joe designed persistent inline micro-callouts that provide instant translation context without breaking meeting engagement.
+**How Joe improved it:**
+- **Clear privacy and consent:** Joe added a friendly notification so everyone on the call knows notes are being captured, raising privacy comfort up to **78%**.
+- **Easy-to-read takeaways:** Instead of messy transcripts, Joe organized notes into clean cards with highlighted action items and who is responsible for each task.
+- **Instant idiom translations:** For international team members, he added quick inline notes for tricky slang and idioms so nobody gets lost in fast-moving conversations.
 
-**Outcomes:**
-- **4.3 / 5** meeting recall satisfaction.
-- **91%** task completion rate across core testing flows.
-- **2.1× faster recall** compared to manual note-taking.`;
+**The results:**
+- **4.3 out of 5** user satisfaction score.
+- Participants were able to recall meeting details **twice as fast** compared to taking manual notes!`;
     }
 
-    // 3. Design Systems & Tooling
+    // 3. Design Systems & Teamwork
     if (q.includes('design system') || q.includes('figma') || q.includes('token') || q.includes('component')) {
-      return `### Design Systems & Engineering Partnership
+      return `### How Joe Approaches Design Systems
 
-Joe treats design systems not just as visual sticker sheets, but as **production-grade engineering contracts**.
+Joe sees design systems as a shared language that connects designers and software engineers so teams can build great products faster without repeating work.
 
-**Key Methodologies Across Lenovo, SynapseMX & Dell:**
-- **Tokenized Architecture:** Bridges Figma design variables directly into CSS Custom Properties and Tailwind tokens, establishing strict semantic naming conventions for spacing, colors, and typography.
-- **Multi-Brand & Theme Governance:** Architected scalable light/dark/high-contrast color palettes adhering strictly to **WCAG 2.1 AA** color contrast standards.
-- **Component Lifecycle:** Established a "hub-and-spoke" contribution model where product designers can propose new patterns while core system maintainers ensure rigorous accessibility, keyboard navigation, and responsive reflow.
-- **Developer Enablement:** Delivers comprehensive zeroheight/Storybook specifications with documented states (idle, hover, active, loading, disabled, error) to eliminate guesswork during sprint cycles.`;
+**His philosophy:**
+- **Bridging design and code:** Because Joe has an engineering foundation, he sets up design files in Figma so they translate smoothly into code that developers can use right away without confusion.
+- **Accessible for everyone:** He ensures all colors, text sizes, and contrast levels are easy on the eyes and fully readable for everyone, including people with vision impairments.
+- **Built for teamwork:** He establishes clear, reusable building blocks (buttons, menus, cards) so product teams don't have to reinvent the wheel for every new feature.
+- **Clear documentation:** Every component comes with clear usage tips and interactive examples so developers and designers stay on the same page.`;
     }
 
-    // 4. Honeywell & AMB (Asset Model Builder)
+    // 4. Honeywell & AMB
     if (q.includes('honeywell') || q.includes('amb') || q.includes('industrial') || q.includes('uop')) {
-      return `### Honeywell International — Asset Model Builder (AMB)
+      return `### Honeywell — Cutting Setup Time from 6 Months to 2 Weeks
 
-At Honeywell UOP (Connected Performance Services), Joe served as Lead UX Designer transforming complex industrial refinery telemetry into cloud-native operational applications.
+At Honeywell, Joe redesigned the software used by chemical and industrial plants to monitor their facilities.
 
-**The 26-Week Bottleneck:**
-Onboarding a new chemical plant into Honeywell's simulation platform originally took **over 26 weeks** because process engineers had to manually format disparate Excel spreadsheets.
+**The problem:**
+Setting up a new plant was a nightmare. Engineers had to manually copy and paste numbers across hundreds of messy Excel spreadsheets. The whole onboarding process took **over 26 weeks (6 months)**!
 
-**Joe's UX Intervention:**
-1. Conducted global user workshops to map the end-to-end telemetry lifecycle.
-2. Replaced the fragmented spreadsheet workflow with an **automated cloud ingestion builder** that validates data integrity in real time.
-3. Designed predictive "what-if" exploratory analytics allowing engineers to simulate operational changes before applying them to physical plant assets.
+**Joe's solution:**
+- He spent time with plant engineers to see where they were getting stuck and frustrated.
+- He replaced the spreadsheet chaos with a simple, guided step-by-step setup tool that checks for errors automatically as you type.
+- He added a simulation tool so engineers could safely test changes on a screen before applying them to real-world machinery.
 
-**Impact:**
-- Slashed customer onboarding from **26 weeks down to 2 weeks**.
-- Enabled simultaneous multi-user collaboration across international plant sites.`;
+**The outcome:**
+- Slashed setup time down from **26 weeks to just 2 weeks**!
+- Allowed international teams to collaborate easily in real time instead of passing around emailed files.`;
     }
 
-    // 5. Dell & Enterprise Cloud Architecture
+    // 5. Dell Technologies
     if (q.includes('dell') || q.includes('cma') || q.includes('cms') || q.includes('cloud')) {
-      return `### Dell Technologies — Principal Enterprise Cloud UX
+      return `### Dell Technologies — Simplifying IT Management
 
-At Dell (2021 – 2024), Joe led interaction design for mission-critical client infrastructure portals, including the **Client Management Agent (CMA)** and **Dell CMS**.
+At Dell (2021 – 2024), Joe designed the cloud tools that corporate IT teams use to manage millions of business laptops and computers.
 
-**Key Achievements:**
-- **High-Density Monitoring:** Designed unified telemetry dashboards managing millions of enterprise devices, alerting administrators to hardware degradation and configuration drift before system failure.
-- **Progressive Disclosure:** Managed extreme information density by structuring complex system diagnostics into hierarchically prioritized health cards with one-click drill-downs.
-- **Enterprise Accessibility:** Enforced strict enterprise accessibility guidelines across international engineering cohorts, establishing compliant focus states and screen-reader semantics.`;
+**What he worked on:**
+- **Turning clutter into clarity:** IT dashboards can easily turn into walls of confusing numbers. Joe organized complex system health data into clean, visual cards that highlight what needs attention first.
+- **Catching problems before they happen:** Designed smart alerts that notify IT teams before hardware breaks down, saving companies from unexpected computer crashes and downtime.
+- **Fast, one-click fixes:** Instead of making administrators dig through deep settings menus, he added direct shortcut actions to fix common issues in seconds.
+- **Accessible and easy to navigate:** Ensured all screens work smoothly with keyboards and screen readers for global enterprise accessibility standards.`;
     }
 
-    // 6. SynapseMX & Aviation Telemetry
+    // 6. SynapseMX & Aviation
     if (q.includes('synapse') || q.includes('aviation') || q.includes('aircraft') || q.includes('maintenance')) {
-      return `### SynapseMX — Aviation Maintenance & Operational Reliability (2024 – 2025)
+      return `### SynapseMX — Helping Airplane Mechanics on the Runway (2024 – 2025)
 
-At SynapseMX, Joe was Senior UX Designer architecting mobile-first companion tools and web orchestration platforms for commercial aircraft line maintenance crews and fleet operators.
+At SynapseMX, Joe designed mobile tablet apps and web tools for commercial airline maintenance technicians who keep planes safe to fly.
 
-**Operational Challenges:**
-- Aviation maintenance technicians work in high-stress, noisy tarmac environments with gloves and variable lighting.
-- Fragmented paper-based work orders frequently caused clerical turnaround delays and flight departures risking maintenance cancellations.
+**The challenge:**
+Mechanics work outside on noisy runways in all kinds of weather, wearing heavy work gloves and dealing with spotty Wi-Fi. Dealing with clunky paper binders and slow systems caused flight delays.
 
-**Joe's UX Architecture:**
-1. **Ruggedized High-Contrast Mobile Ergonomics:** Designed high-contrast tablet touch interfaces with oversized tap targets, haptic feedback, and offline-first data caching for hangars with intermittent connectivity.
-2. **Contextual Part Auditing:** Streamlined part tracking and FAA compliance checklists into stepped, error-tolerant inspection workflows that prevent ambiguous sign-offs.
-3. **Fleet Health Dashboard:** Built real-time status boards giving maintenance control coordinators instant visual alerts for grounded aircraft (AOG) and technician dispatch bottlenecks.
+**Joe's design solution:**
+- **Built for rough environments:** Designed high-contrast tablet screens with big, easy-to-tap buttons and haptic feedback you can feel right through work gloves.
+- **Works offline:** Built the app so technicians can log their safety checks even when the airport Wi-Fi drops out, syncing seamlessly the moment they reconnect.
+- **Clear checklist flows:** Replaced complicated paperwork with step-by-step checklists that make it nearly impossible to miss required FAA safety checks.
 
-**Impact:**
-- Significantly reduced log turnaround times during line maintenance checks.
-- Zero-downtime offline synchronization across hangar shifts.`;
+**The result:**
+- Faster airplane inspections, quicker flight departures, and a much smoother, stress-free routine for the flight line crew.`;
     }
 
     // 7. BrightDrop / General Motors
-    if (q.includes('brightdrop') || q.includes('gm') || q.includes('general motors') || q.includes('electric') || q.includes('ev')) {
-      return `### BrightDrop / General Motors — Commercial EV Logistics UX (2020 – 2021)
+    if (q.includes('brightdrop') || q.includes('gm') || q.includes('general motors') || q.includes('electric') || q.includes('ev') || q.includes('van')) {
+      return `### BrightDrop / General Motors — Electric Delivery Vans (2020 – 2021)
 
-At General Motors' BrightDrop commercial electric vehicle startup, Joe designed connected software ecosystems for commercial electric delivery vehicles (EV600) and motorized smart containers (EP1).
+At General Motors' BrightDrop startup, Joe worked on the digital experience for commercial electric delivery vans and smart motorized delivery carts.
 
-**Core Initiatives:**
-- **Driver Telemetry & Route Optimization:** Designed in-cab delivery workflows reducing driver cognitive distraction while navigating multi-stop urban routes.
-- **Fleet Depot Orchestration:** Created charging infrastructure management portals for depot operators, dynamically scheduling EV charging windows during off-peak energy rates.
-- **Smart Container Tracking:** Developed visual status indicators and fleet auditing interfaces for smart motorized pallets transporting high-value parcel freight.
+**What he focused on:**
+- **Safer in-cab screens:** Designed dashboard displays and mobile apps for delivery drivers (like FedEx couriers) that give clear turn-by-turn route info without distracting them while driving.
+- **Depot charging tools:** Created simple web dashboards for fleet managers to schedule when vans charge overnight so companies save on electric utility bills.
+- **Hands-on research:** Tested designs directly with real couriers in the field to see how they load, carry, and drop off packages during busy delivery shifts.
 
-**Impact:**
-- Streamlined courier delivery cycles and decreased package drop-off dwell time.
-- Validated driver safety and ergonomic metrics through field research with enterprise logistics partners (including FedEx).`;
+**The impact:**
+- Made deliveries faster and safer, and reduced package drop-off times for delivery partners.`;
     }
 
-    // 8. Northrop Grumman, Assurant & Comprehensive Career Background
-    if (q.includes('northrop') || q.includes('assurant') || q.includes('experience') || q.includes('history')) {
-      return `### Comprehensive Career Trajectory (15+ Years)
+    // 8. Full Career Background
+    if (q.includes('career') || q.includes('history') || q.includes('background') || q.includes('experience') || q.includes('company') || q.includes('northrop') || q.includes('assurant')) {
+      return `### Joe's Career at a Glance (15+ Years)
 
-Joe's background combines an **engineering foundation** with over 15 years of user experience leadership across world-class organizations:
+Joe has spent over 15 years turning complex technology into intuitive, human-centered products across 8 respected organizations:
 
-1. **Lenovo (2025 – Present):** Generative AI prompt UX, ambient AI design, cross-platform design tokens.
-2. **SynapseMX (2024 – 2025):** Aviation maintenance platform, mobile tablet companion apps, technician error reduction.
-3. **Dell Technologies (2021 – 2024):** Enterprise cloud telemetry, hardware fleet auditing, Client Management Agent.
-4. **BrightDrop / General Motors (2020 – 2021):** Commercial electric vehicle logistics, real-time driver telemetry, route workflow ergonomics.
-5. **Assurant (2019 – 2020):** Enterprise customer claims and protection portals, WCAG accessibility modernization.
-6. **Honeywell International (2016 – 2019):** Industrial plant simulation, reducing onboarding from 26 weeks to 2 weeks.
-7. **Northrop Grumman (2014 – 2016):** Mission-critical defense interfaces for the United States Air Force (USAF).
-8. **Mercer University (2008 – 2014):** Institutional responsive web portals and student self-service systems.`;
+1. **Lenovo (2025 – Present):** Making AI features simple, helpful, and natural on laptops and tablets.
+2. **SynapseMX (2024 – 2025):** Tablet apps for commercial aircraft mechanics on the runway.
+3. **Dell Technologies (2021 – 2024):** IT management dashboards monitoring millions of enterprise devices.
+4. **BrightDrop / GM (2020 – 2021):** Software for electric delivery vehicles and fleet managers.
+5. **Assurant (2019 – 2020):** Friendly self-service portals for device protection and claims.
+6. **Honeywell (2016 – 2019):** Industrial plant tools that cut setup time from 6 months to 2 weeks.
+7. **Northrop Grumman (2014 – 2016):** Mission-critical defense interfaces for the U.S. Air Force.
+8. **Mercer University (2008 – 2014):** Student self-service web portals and admissions tools.
+
+His secret sauce? An engineering background paired with deep user empathy, meaning he knows how software gets built while always advocating for the person using it.`;
     }
 
-    // 7. Contact, Hiring, Location
-    if (q.includes('contact') || q.includes('hire') || q.includes('salary') || q.includes('available') || q.includes('cary') || q.includes('email') || q.includes('phone') || q.includes('resume')) {
-      return `### Connect with Joe Leonard
+    // 9. Contact, Hiring, Location
+    if (q.includes('contact') || q.includes('hire') || q.includes('salary') || q.includes('available') || q.includes('cary') || q.includes('email') || q.includes('phone') || q.includes('resume') || q.includes('opportunity')) {
+      return `### Get in Touch with Joe!
 
-Joe is based in **Cary, North Carolina** and is open to Senior / Lead UX Design roles, design system leadership, and AI-native product consulting (hybrid in Raleigh-Durham/RTP or remote).
+Joe is based in **Cary, North Carolina** (in the Raleigh-Durham / RTP area) and is open to Senior / Lead UX Design roles, design system leadership, and AI product design (available hybrid locally or remote).
 
 - **Email:** [joseph.leonard@outlook.com](mailto:joseph.leonard@outlook.com)
 - **Phone:** (+1) 404-436-5090
-- **Resume:** [Download Current PDF](/Resume%20-%20Joseph%20Leonard%20-%20Current.pdf)
+- **Resume:** [Download Current Resume PDF](/Resume%20-%20Joseph%20Leonard%20-%20Current.pdf)
 - **LinkedIn:** [Connect on LinkedIn](https://linkedin.com)
 
-Feel free to reach out directly to schedule an introductory call or portfolio review!`;
+He'd love to connect for an introductory chat or to walk through any of his case studies in detail!`;
     }
 
-    // Default Elaborate Response
-    return `### Executive Overview: Joseph (Joe) Leonard
+    // Default Friendly Overview
+    return `### About Joseph (Joe) Leonard
 
-Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 years of experience architecting complex enterprise cloud platforms, generative AI interfaces, and cross-platform design systems.
+Joe is a **Senior User Experience Designer** based in Cary, NC who specializes in taking complicated, heavy software and turning it into something clean, fast, and easy to use.
 
-**Key Pillars of His Practice:**
-- **AI-Native Interaction Design:** Leading generative prompt applications at Lenovo, balancing automation with user agency and cognitive clarity.
-- **Enterprise Complexity:** Proven track record transforming dense workflows into intuitive systems at Dell, Honeywell (reducing 26-week onboarding to 2 weeks), and General Motors.
-- **System Architecture:** Deep understanding of software constraints rooted in an engineering education, bridging design with production engineering.
+**What sets him apart:**
+- **AI you can actually understand:** At Lenovo, he helps design AI features so everyday users feel confident and in control rather than confused.
+- **Proven results on big projects:** Whether it's cutting a 6-month setup down to 2 weeks at Honeywell or designing IT tools for millions of laptops at Dell, he focuses on real-world time savings.
+- **Speaks developer language:** With an engineering foundation, he partners closely with developers to make sure great designs actually make it into production smoothly.
 
-*Tip: Feel free to ask about his **Lenovo AI prompt design**, the **Qira case study**, his **Honeywell onboarding reduction**, or his **enterprise design system architecture**.*`;
+*Feel free to tap any of the suggestion chips below to explore his projects!*`;
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
+    <div className="font-sans">
       {/* Floating Trigger Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2.5 px-5 py-3.5 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-medium rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border border-cyan-400/40"
+          className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 px-5 py-3.5 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-medium rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border border-cyan-400/40"
           aria-label="Open AI Assistant"
         >
           <Sparkles className="w-5 h-5 animate-pulse text-cyan-200" />
@@ -330,9 +330,24 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
         </button>
       )}
 
+      {/* Dimmed backdrop when maximized */}
+      {isOpen && isMaximized && (
+        <div
+          onClick={() => setIsMaximized(false)}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity animate-in fade-in duration-200"
+          aria-label="Dimmed background overlay"
+        />
+      )}
+
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-[94vw] sm:w-[480px] h-[640px] max-h-[88vh] bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div
+          className={`bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 z-50 ${
+            isMaximized
+              ? 'fixed inset-3 sm:inset-6 max-w-5xl mx-auto w-auto h-auto max-h-none'
+              : 'fixed bottom-6 right-6 w-[94vw] sm:w-[480px] h-[640px] max-h-[88vh]'
+          }`}
+        >
           {/* Header */}
           <div className="px-5 py-4 bg-slate-800/95 border-b border-slate-700/60 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -347,11 +362,19 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
                     Online
                   </span>
                 </h3>
-                <p className="text-[11px] text-slate-400">Senior UX Design • AI Systems • Enterprise Cloud</p>
+                <p className="text-[11px] text-slate-400">Lead UX Designer • Simple, Human-Centered Design</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button
+                onClick={() => setIsMaximized(!isMaximized)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-700/60 transition-colors"
+                aria-label={isMaximized ? "Restore window size" : "Maximize window"}
+                title={isMaximized ? "Restore window size" : "Maximize window"}
+              >
+                {isMaximized ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </button>
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-700/60 transition-colors"
