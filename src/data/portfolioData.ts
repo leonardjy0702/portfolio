@@ -189,13 +189,13 @@ export const selectedWorks: Project[] = [
   },
   {
     id: "mit",
-    title: "MIT Systems Design",
-    subtitle: "Academic & Research Platform",
+    title: "Mercer IT",
+    subtitle: "Campus Support & Information Technology Portal",
     category: "Higher Education",
-    summary: "Institutional portals and collaborative research dissemination interfaces.",
-    image: "/images/portfolio/mod-mit.jpg",
+    summary: "Comprehensive IT support portal with role-based navigation and intuitive service catalogs for faculty, staff, and students.",
+    image: "/images/portfolio/it/it-001.png",
     link: "/portfolio-mit.html",
-    tags: ["Academic UX", "Information Architecture"]
+    tags: ["IT Support", "Information Architecture", "Higher Education"]
   }
 ];
 
