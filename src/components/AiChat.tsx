@@ -8,11 +8,15 @@ interface Message {
   content: string;
 }
 
-const STARTER_PROMPTS = [
+const SUGGESTIONS = [
   "How does Joe design AI prompt experiences at Lenovo?",
   "Deep-dive into the UX challenges of the Qira case study",
   "Explain Joe's methodology for enterprise design systems",
-  "What was Joe's impact at Honeywell and Dell?"
+  "What was Joe's impact at Honeywell reducing onboarding to 2 weeks?",
+  "What was Joe's role at Dell Technologies?",
+  "Tell me about SynapseMX aviation maintenance UX",
+  "Tell me about BrightDrop / GM electric vehicle logistics",
+  "Is Joe open to new roles in Cary / RTP or remote?"
 ];
 
 export default function AiChat() {
@@ -27,6 +31,17 @@ export default function AiChat() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Contextual follow-up chips: filter out questions that have already been asked
+  const userQueries = messages
+    .filter(m => m.role === 'user')
+    .map(m => m.content.toLowerCase());
+
+  const remainingSuggestions = SUGGESTIONS.filter(
+    s => !userQueries.some(q => q.includes(s.slice(0, 16).toLowerCase()) || s.toLowerCase().includes(q.slice(0, 16)))
+  );
+
+  const displayedPills = (remainingSuggestions.length > 0 ? remainingSuggestions : SUGGESTIONS).slice(0, 3);
 
   useEffect(() => {
     const saved = localStorage.getItem('gemini_api_key');
@@ -215,8 +230,44 @@ At Dell (2021 – 2024), Joe led interaction design for mission-critical client 
 - **Enterprise Accessibility:** Enforced strict enterprise accessibility guidelines across international engineering cohorts, establishing compliant focus states and screen-reader semantics.`;
     }
 
-    // 6. BrightDrop, Northrop Grumman, Assurant & Career Background
-    if (q.includes('brightdrop') || q.includes('gm') || q.includes('general motors') || q.includes('northrop') || q.includes('assurant') || q.includes('experience') || q.includes('history')) {
+    // 6. SynapseMX & Aviation Telemetry
+    if (q.includes('synapse') || q.includes('aviation') || q.includes('aircraft') || q.includes('maintenance')) {
+      return `### SynapseMX — Aviation Maintenance & Operational Reliability (2024 – 2025)
+
+At SynapseMX, Joe was Senior UX Designer architecting mobile-first companion tools and web orchestration platforms for commercial aircraft line maintenance crews and fleet operators.
+
+**Operational Challenges:**
+- Aviation maintenance technicians work in high-stress, noisy tarmac environments with gloves and variable lighting.
+- Fragmented paper-based work orders frequently caused clerical turnaround delays and flight departures risking maintenance cancellations.
+
+**Joe's UX Architecture:**
+1. **Ruggedized High-Contrast Mobile Ergonomics:** Designed high-contrast tablet touch interfaces with oversized tap targets, haptic feedback, and offline-first data caching for hangars with intermittent connectivity.
+2. **Contextual Part Auditing:** Streamlined part tracking and FAA compliance checklists into stepped, error-tolerant inspection workflows that prevent ambiguous sign-offs.
+3. **Fleet Health Dashboard:** Built real-time status boards giving maintenance control coordinators instant visual alerts for grounded aircraft (AOG) and technician dispatch bottlenecks.
+
+**Impact:**
+- Significantly reduced log turnaround times during line maintenance checks.
+- Zero-downtime offline synchronization across hangar shifts.`;
+    }
+
+    // 7. BrightDrop / General Motors
+    if (q.includes('brightdrop') || q.includes('gm') || q.includes('general motors') || q.includes('electric') || q.includes('ev')) {
+      return `### BrightDrop / General Motors — Commercial EV Logistics UX (2020 – 2021)
+
+At General Motors' BrightDrop commercial electric vehicle startup, Joe designed connected software ecosystems for commercial electric delivery vehicles (EV600) and motorized smart containers (EP1).
+
+**Core Initiatives:**
+- **Driver Telemetry & Route Optimization:** Designed in-cab delivery workflows reducing driver cognitive distraction while navigating multi-stop urban routes.
+- **Fleet Depot Orchestration:** Created charging infrastructure management portals for depot operators, dynamically scheduling EV charging windows during off-peak energy rates.
+- **Smart Container Tracking:** Developed visual status indicators and fleet auditing interfaces for smart motorized pallets transporting high-value parcel freight.
+
+**Impact:**
+- Streamlined courier delivery cycles and decreased package drop-off dwell time.
+- Validated driver safety and ergonomic metrics through field research with enterprise logistics partners (including FedEx).`;
+    }
+
+    // 8. Northrop Grumman, Assurant & Comprehensive Career Background
+    if (q.includes('northrop') || q.includes('assurant') || q.includes('experience') || q.includes('history')) {
       return `### Comprehensive Career Trajectory (15+ Years)
 
 Joe's background combines an **engineering foundation** with over 15 years of user experience leadership across world-class organizations:
@@ -342,14 +393,14 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Prompt Chips */}
-          {messages.length <= 2 && (
-            <div className="px-3.5 py-2.5 bg-slate-900 border-t border-slate-800 flex flex-wrap gap-1.5">
-              {STARTER_PROMPTS.map((prompt, idx) => (
+          {/* Quick Prompt Chips - Reappears after every turn with fresh suggestions */}
+          {!isLoading && displayedPills.length > 0 && (
+            <div className="px-3.5 py-2.5 bg-slate-900/95 border-t border-slate-800/80 flex flex-wrap gap-1.5 transition-all">
+              {displayedPills.map((prompt, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSend(prompt)}
-                  className="text-[11px] text-cyan-300 bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-800/50 rounded-full px-3 py-1.5 text-left transition-colors flex items-center gap-1.5"
+                  className="text-[11px] text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/70 border border-cyan-800/60 hover:border-cyan-500 rounded-full px-3 py-1 text-left transition-all duration-150 flex items-center gap-1.5 active:scale-95 shadow-sm"
                 >
                   <span>{prompt}</span>
                   <ArrowRight className="w-2.5 h-2.5 shrink-0 text-cyan-400" />
