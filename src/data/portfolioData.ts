@@ -159,13 +159,13 @@ export const selectedWorks: Project[] = [
   },
   {
     id: "goh",
-    title: "Global Operator Hub",
-    subtitle: "Mission-Critical Command Center",
-    category: "Command & Control",
-    summary: "High-density monitoring interfaces tailored for multi-screen operations centers.",
-    image: "/images/portfolio/mod-goh.jpg",
+    title: "The Grand Opera House",
+    subtitle: "Theater Ticketing & Seat Reservation",
+    category: "Ticketing & Reservations",
+    summary: "Responsive seat selection and online ticketing experience with stage-view previews for the historic theater.",
+    image: "/images/portfolio/grandopera/goh-desktop.jpg",
     link: "/portfolio-goh.html",
-    tags: ["High-Density UI", "Command Center"]
+    tags: ["Seat Selection", "Event Ticketing", "Responsive Web"]
   },
   {
     id: "mmedicine",
