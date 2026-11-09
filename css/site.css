@@ -1114,3 +1114,91 @@ html[data-theme="light"] .modern-footer a:hover {
     transform: scale(1.05);
     box-shadow: 0 14px 30px rgba(0, 131, 143, 0.5);
 }
+
+
+/* ==========================================================================
+   Modern CTA Button System (Consistent with index.html)
+   ========================================================================== */
+.subpage-modern-footer__actions {
+    display: flex !important;
+    gap: 14px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 2rem !important;
+}
+
+.modern-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-family: 'Figtree', 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    padding: 14px 26px !important;
+    border-radius: 12px !important;
+    height: auto !important;
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    white-space: nowrap !important;
+}
+
+.modern-btn:hover {
+    transform: translateY(-2px) !important;
+}
+
+.modern-btn:active {
+    transform: translateY(0) !important;
+}
+
+/* Primary Cyan Action (matches index.html Hero Primary) */
+.modern-btn--primary {
+    background: linear-gradient(135deg, #0891b2 0%, #0d9488 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 10px 25px -4px rgba(8, 145, 178, 0.4) !important;
+}
+
+.modern-btn--primary:hover {
+    background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%) !important;
+    box-shadow: 0 14px 30px -4px rgba(8, 145, 178, 0.55) !important;
+    color: #ffffff !important;
+}
+
+/* Secondary Ghost Action (matches index.html Outline Buttons) */
+.modern-btn--secondary {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+.modern-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(6, 182, 212, 0.5) !important;
+    color: #38bdf8 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Light mode overrides */
+html[data-theme="light"] .modern-btn--secondary {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-theme="light"] .modern-btn--secondary:hover {
+    background: #f8fafc !important;
+    border-color: #0891b2 !important;
+    color: #0891b2 !important;
+}
