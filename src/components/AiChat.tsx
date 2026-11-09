@@ -1,7 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Sparkles, Bot, ArrowRight } from 'lucide-react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { marked } from 'marked';
 import { JOE_MASTER_DOSSIER } from '../data/aiKnowledge';
+
+marked.setOptions({
+  gfm: true,
+  breaks: true
+});
 
 interface Message {
   role: 'user' | 'assistant';
@@ -368,15 +374,16 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
                     <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
                   </div>
                 )}
-                <div
-                  className={`max-w-[86%] px-4 py-3 rounded-2xl text-[13px] leading-relaxed shadow-sm ${
-                    msg.role === 'user'
-                      ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white rounded-tr-none font-medium'
-                      : 'bg-slate-800/90 text-slate-200 border border-slate-700/60 rounded-tl-none prose-sm whitespace-pre-wrap'
-                  }`}
-                >
-                  {msg.content}
-                </div>
+                {msg.role === 'user' ? (
+                  <div className="max-w-[86%] px-4 py-3 rounded-2xl text-[13px] leading-relaxed shadow-sm bg-gradient-to-r from-cyan-600 to-teal-600 text-white rounded-tr-none font-medium whitespace-pre-wrap">
+                    {msg.content}
+                  </div>
+                ) : (
+                  <div
+                    className="max-w-[86%] px-4 py-3 rounded-2xl text-[13px] leading-relaxed shadow-sm bg-slate-800/90 text-slate-200 border border-slate-700/60 rounded-tl-none chat-markdown"
+                    dangerouslySetInnerHTML={{ __html: marked.parse(msg.content) as string }}
+                  />
+                )}
               </div>
             ))}
 
