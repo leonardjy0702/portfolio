@@ -16,7 +16,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,11 +27,23 @@ const {
     <!-- Anti-FOUC Theme Script -->
     <script is:inline>
       (function () {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-        } else {
+        try {
+          if (localStorage.getItem('theme_v2') === null) {
+            localStorage.setItem('theme', 'dark');
+            localStorage.setItem('theme_v2', 'dark');
+          }
+          const theme = localStorage.getItem('theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+        } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.classList.add('dark');
         }
       })();
     </script>
