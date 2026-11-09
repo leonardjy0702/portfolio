@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Sparkles, Bot, ArrowRight, Key, Check, Info } from 'lucide-react';
+import { MessageSquare, X, Send, Sparkles, Bot, ArrowRight } from 'lucide-react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { JOE_MASTER_DOSSIER } from '../data/aiKnowledge';
 
@@ -17,9 +17,7 @@ const STARTER_PROMPTS = [
 
 export default function AiChat() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showKeyModal, setShowKeyModal] = useState(false);
   const [apiKey, setApiKey] = useState('');
-  const [inputKey, setInputKey] = useState('');
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
@@ -34,7 +32,6 @@ export default function AiChat() {
     const saved = localStorage.getItem('gemini_api_key');
     if (saved) {
       setApiKey(saved);
-      setInputKey(saved);
     }
   }, []);
 
@@ -46,7 +43,6 @@ export default function AiChat() {
     } else {
       localStorage.removeItem('gemini_api_key');
     }
-    setShowKeyModal(false);
   };
 
   const scrollToBottom = () => {
@@ -259,7 +255,7 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
 - **Enterprise Complexity:** Proven track record transforming dense workflows into intuitive systems at Dell, Honeywell (reducing 26-week onboarding to 2 weeks), and General Motors.
 - **System Architecture:** Deep understanding of software constraints rooted in an engineering education, bridging design with production engineering.
 
-*Tip: You can ask specific questions about his **Lenovo AI prompt design**, the **Qira case study**, his **design systems process**, or click the ⚙ icon in the header to connect your own Gemini API key for open-ended conversational exploration!*`;
+*Tip: Feel free to ask about his **Lenovo AI prompt design**, the **Qira case study**, his **Honeywell onboarding reduction**, or his **enterprise design system architecture**.*`;
   };
 
   return (
@@ -289,8 +285,9 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
               <div>
                 <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
                   Joe's UX Portfolio Assistant
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800/60">
-                    {apiKey ? '⚡ Live Gemini Pro' : 'Deep Knowledge'}
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800/60 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Online
                   </span>
                 </h3>
                 <p className="text-[11px] text-slate-400">Senior UX Design • AI Systems • Enterprise Cloud</p>
@@ -298,19 +295,6 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowKeyModal(!showKeyModal)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
-                  apiKey
-                    ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300 hover:bg-emerald-900'
-                    : 'bg-cyan-950/80 border-cyan-500/60 text-cyan-300 hover:bg-cyan-900 shadow-sm animate-pulse'
-                }`}
-                title="Connect Gemini API Key for dynamic real-time LLM reasoning"
-                aria-label="Settings"
-              >
-                <Key className="w-3.5 h-3.5" />
-                <span>{apiKey ? 'API Connected' : 'Connect Key'}</span>
-              </button>
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-700/60 transition-colors"
@@ -320,54 +304,6 @@ Joe is a **Senior User Experience Designer** based in Cary, NC with over 15 year
               </button>
             </div>
           </div>
-
-          {/* Quick Notice Banner if no API key is connected */}
-          {!apiKey && !showKeyModal && (
-            <div className="px-4 py-2 bg-gradient-to-r from-cyan-950/70 to-slate-900 border-b border-cyan-800/40 flex items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-cyan-200">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="text-[11px]">Running in curated mode. Connect key for live LLM.</span>
-              </div>
-              <button
-                onClick={() => setShowKeyModal(true)}
-                className="px-2.5 py-0.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-md font-bold text-[10px] shrink-0 transition-colors shadow-sm"
-              >
-                Connect
-              </button>
-            </div>
-          )}
-
-          {/* API Key Drawer Modal */}
-          {showKeyModal && (
-            <div className="p-4 bg-slate-800/95 border-b border-slate-700 text-xs space-y-2.5 animate-in slide-in-from-top-2 duration-150">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                  <Key className="w-3.5 h-3.5 text-cyan-400" />
-                  Connect Google Gemini API
-                </span>
-                <span className="text-[10px] text-slate-400">Stored locally in your browser</span>
-              </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
-                Connect your Gemini API key to enable live generative reasoning with Joe's 200+ line master knowledge dossier:
-              </p>
-              <div className="flex gap-2">
-                <input
-                  type="password"
-                  value={inputKey}
-                  onChange={(e) => setInputKey(e.target.value)}
-                  placeholder="Paste your Gemini API key (AIza...)"
-                  className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 placeholder-slate-500 text-xs focus:outline-none focus:border-cyan-500"
-                />
-                <button
-                  onClick={() => saveApiKey(inputKey)}
-                  className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded-lg text-xs transition-colors flex items-center gap-1"
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  Save
-                </button>
-              </div>
-            </div>
-          )}
 
           {/* Messages Body */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-950/50">
