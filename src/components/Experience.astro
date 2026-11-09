@@ -1,0 +1,52 @@
+---
+import { workExperience } from '../data/portfolioData';
+---
+
+<section id="experience" class="py-20 md:py-28">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="max-w-2xl mb-14">
+      <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">Track Record</div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Professional Experience</h2>
+      <p class="text-slate-600 dark:text-slate-300 mt-3 text-base">
+        Over a decade and a half designing mission-critical tools, enterprise systems, and AI-enabled software.
+      </p>
+    </div>
+
+    <div class="space-y-10 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+      {workExperience.map((item) => (
+        <div class="relative pl-10 group">
+          <!-- Timeline dot -->
+          <div class="absolute left-1.5 top-1.5 w-4 h-4 -translate-x-1/2 rounded-full border-2 border-cyan-600 bg-white dark:bg-[#0d1117] group-hover:scale-125 transition-transform"></div>
+
+          <div class="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                {item.company}
+              </h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 w-fit">
+                {item.period}
+              </span>
+            </div>
+
+            <div class="text-sm font-semibold text-cyan-600 dark:text-cyan-400 mb-4">
+              {item.role}
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
+              {item.description}
+            </p>
+
+            <ul class="space-y-2">
+              {item.highlights.map((hl) => (
+                <li class="flex items-start gap-2.5 text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                  <span class="text-cyan-500 mt-1 font-bold">✓</span>
+                  <span>{hl}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

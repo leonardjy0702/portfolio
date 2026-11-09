@@ -1,0 +1,21 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="py-12 bg-white dark:bg-[#0d1117] border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="font-bold text-slate-900 dark:text-slate-200">Joseph Leonard</span>
+      <span>•</span>
+      <span>Cary, North Carolina</span>
+    </div>
+
+    <div>
+      © {currentYear} Joseph Leonard. Modernized with Astro & Tailwind.
+    </div>
+
+    <div class="flex items-center gap-5 font-medium">
+      <a href="#home" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Back to Top ↑</a>
+    </div>
+  </div>
+</footer>

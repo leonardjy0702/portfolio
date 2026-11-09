@@ -1,6 +1,9 @@
 (function () {
     var root = document.documentElement;
-    var button = document.getElementById("theme-toggle");
+
+    function button() {
+        return document.getElementById("theme-toggle");
+    }
 
     function currentTheme() {
         return root.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -15,18 +18,25 @@
             /* ignore quota / private-mode errors */
         }
 
-        if (!button) return;
+        var toggle = button();
+        if (!toggle) return;
         var dark = next === "dark";
-        button.setAttribute("aria-pressed", dark ? "true" : "false");
-        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-        button.setAttribute("title", dark ? "Light mode" : "Dark mode");
+        toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        toggle.setAttribute("title", dark ? "Light mode" : "Dark mode");
     }
 
     applyTheme(currentTheme());
 
-    if (button) {
-        button.addEventListener("click", function () {
+    document.addEventListener(
+        "click",
+        function (event) {
+            var toggle = event.target.closest ? event.target.closest("#theme-toggle") : null;
+            if (!toggle) return;
+            event.preventDefault();
+            event.stopPropagation();
             applyTheme(currentTheme() === "dark" ? "light" : "dark");
-        });
-    }
+        },
+        true
+    );
 })();

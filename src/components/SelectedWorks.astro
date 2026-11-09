@@ -1,0 +1,59 @@
+---
+import { selectedWorks } from '../data/portfolioData';
+---
+
+<section id="works" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">Portfolio Archive</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Additional Selected Works</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-2 text-base">
+          Enterprise tools, consumer mobile applications, telemetry consoles, and research initiatives.
+        </p>
+      </div>
+      <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+        Showing {selectedWorks.length} projects
+      </div>
+    </div>
+
+    <!-- Responsive Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {selectedWorks.map((work) => (
+        <a
+          href={work.link}
+          class="group bg-white dark:bg-[#161b22] border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between hover:border-cyan-500/50"
+        >
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
+              {work.category}
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors mb-1">
+              {work.title}
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mb-3">
+              {work.subtitle}
+            </p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              {work.summary}
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              {work.tags.map((tag) => (
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-600 dark:text-cyan-400">
+              <span>View Project Details</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

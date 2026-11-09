@@ -10,3 +10,6 @@ dwsync.xml
 .env.*
 *.pem
 *.key
+*.zip
+
+.astro/

@@ -1,0 +1,57 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AiChat from '../components/AiChat';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Joseph Leonard - Senior UX Designer | Cary, NC",
+  description = "Senior User Experience Designer based in Cary, NC with 15+ years crafting AI-native experiences, enterprise cloud platforms, and scalable design systems."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    
+    <!-- Anti-FOUC Theme Script -->
+    <script is:inline>
+      (function () {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    />
+  </head>
+  <body class="bg-white dark:bg-[#0d1117] text-slate-900 dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- AI Chat Assistant Island -->
+    <AiChat client:load />
+  </body>
+</html>

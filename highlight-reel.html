@@ -10,10 +10,14 @@
             document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
         })();
     </script>
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/vendor.css" />
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" />
+    <link rel="stylesheet" href="css/fonts.css?v=20260928" />
+    <link rel="stylesheet" href="css/base.css?v=20260928" />
+    <link rel="stylesheet" href="css/vendor.css?v=20260928" />
+    <link rel="stylesheet" href="css/main.css?v=20260928" />
+    <link rel="stylesheet" href="css/site.css?v=20260928e" />
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
 </head>
 <body class="reel-page">
@@ -42,7 +46,7 @@
     <main class="reel-shell">
         <div class="reel-player" id="reel-player">
             <video id="reel-video" playsinline preload="metadata">
-                <source src="images/jyl-highlight-reel.mp4" type="video/mp4" />
+                <source src="images/jyl-highlight-reel.mp4?v=20260928f" type="video/mp4" />
                 Your browser does not support this video.
             </video>
 
@@ -83,6 +87,6 @@
     </main>
 
     <script src="js/highlight-reel.js"></script>
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=20260928b"></script>
 </body>
 </html>

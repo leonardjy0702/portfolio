@@ -1,0 +1,104 @@
+/* ===================================================================
+ * fonts.css
+ *
+ * Inter for body/UI text, Figtree for display headings.
+ * Google Fonts is the primary source so Hostinger/CDN cache and
+ * nested @import cannot leave the site on Times/Georgia.
+ * Local woff2 files remain as a same-origin fallback.
+ * ------------------------------------------------------------------- */
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/figtree/figtree-variable.woff2") format("woff2");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/*
+ * Legacy theme aliases
+ * The Hola theme names its faces by weight (montserrat-bold, etc.) and sets
+ * font-weight: normal everywhere. Advertise a full variable range so those
+ * rules still match Inter instead of falling through to Times.
+================================================================================ */
+
+@font-face {
+    font-family: "montserrat-thin";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-extralight";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-light";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-regular";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-medium";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-semibold";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-bold";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-extrabold";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "montserrat-black";
+    src: url("../fonts/inter/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
