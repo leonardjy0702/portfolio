@@ -296,7 +296,7 @@ Joe is based in **Cary, North Carolina** (in the Raleigh-Durham / RTP area) and 
 
 - **Email:** [joseph.leonard@outlook.com](mailto:joseph.leonard@outlook.com)
 - **Phone:** (+1) 404-436-5090
-- **Resume:** [Download Current Resume PDF](/Resume%20-%20Joseph%20Leonard%20-%20Current.pdf)
+- **Resume:** [Download Current Resume PDF](/Resume%20-%20Joseph%20Leonard.pdf)
 - **LinkedIn:** [Connect on LinkedIn](https://linkedin.com)
 
 He'd love to connect for an introductory chat or to walk through any of his case studies in detail!`;
