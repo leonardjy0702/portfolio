@@ -28,4 +28,21 @@ Production output goes to `dist/` (gitignored). GitHub Actions builds on push to
 
 ## Deploy
 
-Push to `main`. **Settings → Pages** should use **GitHub Actions** (`.github/workflows/pages.yml`). Custom domain: `kiwiuxdesign.com`.
+Push to `main`. That automatically:
+
+1. Builds the Astro site
+2. Deploys to **GitHub Pages** (`.github/workflows/pages.yml`) — live site while DNS points here
+3. Syncs `dist/` to **Hostinger** via FTP (`.github/workflows/hostinger.yml`) — hosting filesystem backup / ready if DNS switches back
+
+**GitHub Secrets** (Settings → Secrets and variables → Actions) required for Hostinger:
+
+| Secret | Example |
+|--------|---------|
+| `FTP_SERVER` | Hostinger FTP host/IP |
+| `FTP_USERNAME` | FTP username |
+| `FTP_PASSWORD` | FTP password |
+| `FTP_SERVER_DIR` | `domains/kiwiuxdesign.com/public_html/` |
+
+Custom domain: `kiwiuxdesign.com` (currently on GitHub Pages DNS).
+
+Optional local one-shot (same env var names): `npm run deploy:hostinger`
