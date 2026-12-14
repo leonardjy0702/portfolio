@@ -23,7 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Sync dist/ to Hostinger via FTP
+      # Prefer FTPS; Hostinger often resets plain FTP data sockets from cloud IPs.
+      - name: Sync dist/ to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -31,4 +32,12 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./dist/
+          protocol: ftps
+          security: loose
+          timeout: 120000
           dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.ftp-deploy-sync-state.json
