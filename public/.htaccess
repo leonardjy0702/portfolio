@@ -5,6 +5,9 @@
     RewriteRule ^assets/ - [L]
 </IfModule>
 
+# Force UTF-8 so middot/times (and other Unicode) never mojibake as CP949/EUC-KR
+AddDefaultCharset UTF-8
+
 # Ensure proper MIME types for stylesheets, scripts, and fonts
 AddType text/css .css
 AddType text/javascript .js
