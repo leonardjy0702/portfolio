@@ -1,32 +1,31 @@
-# portfolio
+# Joseph Leonard — Portfolio
 
-Personal portfolio site. Plain HTML, CSS, and JavaScript — no framework, no build step.
+Astro + React site (homepage) with static portfolio/case-study pages in `public/`.
 
 ## Run locally
 
 ```powershell
-npx serve .
+npm install
+npm run dev
 ```
 
-Then open the printed URL. Any static file server works; you can also just open `index.html`, though the GitHub projects fetch is happier over `http://`.
+Open `http://localhost:8000`. Static subpages (e.g. `casestudy-amb.html`) are served from `public/`.
 
-## Files
+## Build
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Page content and structure |
-| `styles.css` | Theme tokens, layout, responsive rules |
-| `main.js` | Theme toggle, mobile nav, scroll reveal, GitHub project feed |
+```powershell
+npm run build
+npm run preview
+```
+
+Production output goes to `dist/` (gitignored). GitHub Actions builds on push to `main` and publishes to GitHub Pages.
 
 ## Customize
 
-- Name, tagline, and about copy: `index.html`
-- Email address: search for `you@example.com` in `index.html`
-- Colors: the CSS custom properties under `:root` in `styles.css`
-- GitHub username for the live project list: `GITHUB_USER` at the top of `main.js`
+- Homepage sections and copy: `src/components/`, `src/data/portfolioData.ts`
+- AI chat knowledge base: `src/data/aiKnowledge.ts`
+- Legacy portfolio/case-study HTML: `public/*.html` and `public/css/site.css`
 
-The projects section calls the public GitHub REST API from the browser, so it needs no token and stays current as you push new repos.
+## Deploy
 
-## Deploy to GitHub Pages
-
-Push to `main`, then in the repository go to **Settings → Pages** and set the source to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` publishes the site on every push.
+Push to `main`. **Settings → Pages** should use **GitHub Actions** (`.github/workflows/pages.yml`). Custom domain: `kiwiuxdesign.com`.
