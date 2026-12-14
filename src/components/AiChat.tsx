@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Sparkles, Bot, ArrowRight, Maximize2, Minimize2 } from 'lucide-react';
+import { X, Send, Sparkles, Bot, ArrowRight, Maximize2, Minimize2 } from 'lucide-react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { marked } from 'marked';
 import { JOE_MASTER_DOSSIER } from '../data/aiKnowledge';
